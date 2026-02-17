@@ -58,7 +58,7 @@ function RocketFlame() {
 	} 
 		else {
 			// stop the sound when thrust is not active
-			if (typeof RocketGo !== 'undefined' && RocketGo.isPlaying()) {
+			if (RocketGo.isPlaying() === true) {
 				RocketGo.stop()
 			}
 		}
