@@ -30,9 +30,10 @@ function Accel() {
 			speedY += Acceleration
 		}
 	}
-	print(FireOut)
 }
 
+
+// This function draws the flame of the rocket when the rocket is accelerating upwards and plays the sound effect.
 function RocketFlame() {
 	if (speedY < 0) {
 		FireOut = true
@@ -41,16 +42,25 @@ function RocketFlame() {
 	}
 
 	if (FireOut === true) {
+		// Draws the flame of the rocket when accelerating upwards.
 		push()
 		translate(rocketPos.x, rocketPos.y)
 		imageMode(CENTER)
 		rotate(Angle - 180)
 		image(RocketFire, 0, -rocketSize * 2, fireSize / 2, fireSize)
-		pop()
-		RocketGo.setVolume(0.1, 0.1, 0)
-		// RocketGo.play()
-	} else if (FireOut === false){
-		RocketGo.stop()
-	}
+		pop()	
+
+		// Plays the sound effect of the rocket when accelerating upwards.
+		RocketGo.setVolume(0.1)
+		if (RocketGo.isPlaying() === false) {
+			RocketGo.play()
+		} 
+	} 
+		else {
+			// stop the sound when thrust is not active
+			if (typeof RocketGo !== 'undefined' && RocketGo.isPlaying()) {
+				RocketGo.stop()
+			}
+		}
 }
 
